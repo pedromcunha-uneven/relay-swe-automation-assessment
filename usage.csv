@@ -1,0 +1,8 @@
+category,example,questions_4w,thumbs_down,corrected_in_thread,median_tool_calls,p50_latency_s,p95_latency_s,cost_usd_4w
+feedback_summary,What did integrators say about X?,88,6,4,3,11,24,31.20
+count,How many customers mentioned X?,64,7,5,2,9,21,18.10
+list,List the notes that report X.,41,2,1,1,6,14,9.40
+other,Mixed questions,30,4,2,2,8,40,7.90
+position,What is our position on X?,23,1,1,1,5,9,4.10
+action,Open a ticket for X.,14,0,1,2,6,11,3.00
+recommend,What should we investigate next?,9,3,1,1,7,12,2.30

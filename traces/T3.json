@@ -1,0 +1,152 @@
+{
+  "id": "T3",
+  "question": "List the notes that report time zone bugs.",
+  "asked_by": "@sam (Support)",
+  "asked_at": "2026-11-10T16:21:55Z",
+  "model": "compass-2026-09",
+  "steps": [
+    {
+      "tool": "sql_query",
+      "args": {
+        "sql": "SELECT id, created_at, text FROM notes WHERE lower(text) LIKE '%time zone%' OR lower(text) LIKE '%timezone%' ORDER BY created_at DESC"
+      },
+      "raw_result": {
+        "columns": [
+          "id",
+          "created_at",
+          "text"
+        ],
+        "rows": [
+          [
+            "NOTE-0175",
+            "2026-11-09T14:00:00Z",
+            "Exam bookings for students in another time zone are an hour off."
+          ],
+          [
+            "NOTE-0174",
+            "2026-11-06T14:00:00Z",
+            "Online booking shows tomorrow's slots as today's for late-evening users. Time zone again."
+          ],
+          [
+            "NOTE-0171",
+            "2026-11-04T14:00:00Z",
+            "After the DST change last weekend, availability is off by 1h in our time zone only."
+          ],
+          [
+            "NOTE-0169",
+            "2026-11-02T14:00:00Z",
+            "Gift voucher expiry uses UTC midnight, not the spa time zone. Customers lose a day."
+          ],
+          [
+            "NOTE-0161",
+            "2026-10-26T14:00:00Z",
+            "Issue #398: timezone not preserved when rescheduling via API."
+          ],
+          [
+            "NOTE-0156",
+            "2026-10-19T14:00:00Z",
+            "Tournament schedule shifts by an hour for away teams. Time zone bug."
+          ],
+          [
+            "NOTE-0152",
+            "2026-10-12T14:00:00Z",
+            "Salon chain in 3 time zones. Reports mix them up in one table."
+          ],
+          [
+            "NOTE-0149",
+            "2026-10-05T14:00:00Z",
+            "Service reminders sent at 3am local. Time zone missing on the reminder job."
+          ],
+          [
+            "NOTE-0144",
+            "2026-09-26T14:00:00Z",
+            "timezone in the embed widget follows the browser, should follow the business"
+          ],
+          [
+            "NOTE-0139",
+            "2026-09-15T14:00:00Z",
+            "Tutors abroad see students' time zone, students see tutors' time zone. Both wrong."
+          ],
+          [
+            "NOTE-0135",
+            "2026-09-04T14:00:00Z",
+            "slots-js test suite fails when run with TZ=Asia/Kolkata. Half-hour time zone offsets unsupported."
+          ],
+          [
+            "NOTE-0131",
+            "2026-08-25T14:00:00Z",
+            "Shift handover bookings at midnight land on the wrong date. Time zone edge case."
+          ],
+          [
+            "NOTE-0127",
+            "2026-08-14T14:00:00Z",
+            "Lessons booked across a state line show the wrong timezone."
+          ],
+          [
+            "NOTE-0122",
+            "2026-08-03T14:00:00Z",
+            "Time zone of a resource cannot be changed after creation. Have to delete and recreate."
+          ],
+          [
+            "NOTE-0116",
+            "2026-07-21T14:00:00Z",
+            "Event in Lisbon sold tickets with UK times. Time zone set on the venue was ignored."
+          ],
+          [
+            "NOTE-0112",
+            "2026-07-09T14:00:00Z",
+            "Prospect hit a timezone bug in the sandbox demo. Embarrassing."
+          ],
+          [
+            "NOTE-0107",
+            "2026-06-29T14:00:00Z",
+            "Online classes for students abroad show the teacher's time zone without a label."
+          ],
+          [
+            "NOTE-0099",
+            "2026-06-17T14:00:00Z",
+            "Issue #355: time zone abbreviations (CST) are ambiguous in the API response."
+          ],
+          [
+            "NOTE-0090",
+            "2026-06-06T14:00:00Z",
+            "Technician app shows jobs in device time zone when traveling. Wrong for the customer."
+          ],
+          [
+            "NOTE-0082",
+            "2026-05-26T14:00:00Z",
+            "timezone bug: all-day events become 23h long in some regions"
+          ],
+          [
+            "NOTE-0073",
+            "2026-05-13T14:00:00Z",
+            "Daily schedule PDF off by one hour since the time zone database update."
+          ],
+          [
+            "NOTE-0064",
+            "2026-05-01T14:00:00Z",
+            "Pickup times on the confirmation page are in the renter's time zone, not the shop's."
+          ],
+          [
+            "NOTE-0056",
+            "2026-04-19T14:00:00Z",
+            "Is it intended that webhooks send times in UTC but the API returns local time zone?"
+          ],
+          [
+            "NOTE-0049",
+            "2026-04-08T14:00:00Z",
+            "Meeting rooms in Berlin show New York times. Location timezone not applied."
+          ],
+          [
+            "NOTE-0042",
+            "2026-03-27T14:00:00Z",
+            "slots-js parseSlot() drops the timezone suffix. PR attached."
+          ]
+        ],
+        "truncated": true
+      },
+      "shown_to_model": "id | created_at | text\nNOTE-0175 | 2026-11-09T14:00:00Z | Exam bookings for students in another time zone are an hour off.\nNOTE-0174 | 2026-11-06T14:00:00Z | Online booking shows tomorrow's slots as today's for late-evening users. Time zone again.\nNOTE-0171 | 2026-11-04T14:00:00Z | After the DST change last weekend, availability is off by 1h in our time zone only.\nNOTE-0169 | 2026-11-02T14:00:00Z | Gift voucher expiry uses UTC midnight, not the spa time zone. Customers lose a day.\nNOTE-0161 | 2026-10-26T14:00:00Z | Issue #398: timezone not preserved when rescheduling via API.\nNOTE-0156 | 2026-10-19T14:00:00Z | Tournament schedule shifts by an hour for away teams. Time zone bug.\nNOTE-0152 | 2026-10-12T14:00:00Z | Salon chain in 3 time zones. Reports mix them up in one table.\nNOTE-0149 | 2026-10-05T14:00:00Z | Service reminders sent at 3am local. Time zone missing on the reminder job.\nNOTE-0144 | 2026-09-26T14:00:00Z | timezone in the embed widget follows the browser, should follow the business\nNOTE-0139 | 2026-09-15T14:00:00Z | Tutors abroad see students' time zone, students see tutors' time zone. Both wrong.\nNOTE-0135 | 2026-09-04T14:00:00Z | slots-js test suite fails when run with TZ=Asia/Kolkata. Half-hour time zone offsets unsupported.\nNOTE-0131 | 2026-08-25T14:00:00Z | Shift handover bookings at midnight land on the wrong date. Time zone edge case.\nNOTE-0127 | 2026-08-14T14:00:00Z | Lessons booked across a state line show the wrong timezone.\nNOTE-0122 | 2026-08-03T14:00:00Z | Time zone of a resource cannot be changed after creation. Have to delete and recreate.\nNOTE-0116 | 2026-07-21T14:00:00Z | Event in Lisbon sold tickets with UK times. Time zone set on the venue was ignored.\nNOTE-0112 | 2026-07-09T14:00:00Z | Prospect hit a timezone bug in the sandbox demo. Embarrassing.\nNOTE-0107 | 2026-06-29T14:00:00Z | Online classes for students abroad show the teacher's time zone without a label.\nNOTE-0099 | 2026-06-17T14:00:00Z | Issue #355: time zone abbreviations (CST) are ambiguous in the API response.\nNOTE-0090 | 2026-06-06T14:00:00Z | Technician app shows jobs in device time zone when traveling. Wrong for the customer.\nNOTE-0082 | 2026-05-26T14:00:00Z | timezone bug: all-day events become 23h long in some regions\nNOTE-0073 | 2026-05-13T14:00:00Z | Daily schedule PDF off by one hour since the time zone database update.\nNOTE-0064 | 2026-05-01T14:00:00Z | Pickup times on the confirmation page are in the renter's time zone, not the shop's.\nNOTE-0056 | 2026-04-19T14:00:00Z | Is it intended that webhooks send times in UTC but the API returns local time zone?\nNOTE-0049 | 2026-04-08T14:00:00Z | Meeting rooms in Berlin show New York times. Location timezone not applied.\nNOTE-0042 | 2026-03-27T14:00:00Z | slots-js parseSlot() drops the timezone suffix. PR attached.\n(25 rows)"
+    }
+  ],
+  "final_answer": "These 25 notes report time zone bugs: NOTE-0175, NOTE-0174, NOTE-0171, NOTE-0169, NOTE-0161, NOTE-0156, NOTE-0152, NOTE-0149, NOTE-0144, NOTE-0139, NOTE-0135, NOTE-0131, NOTE-0127, NOTE-0122, NOTE-0116, NOTE-0112, NOTE-0107, NOTE-0099, NOTE-0090, NOTE-0082, NOTE-0073, NOTE-0064, NOTE-0056, NOTE-0049, NOTE-0042. Most are about the location's time zone being ignored (the browser or UTC is used instead), plus edge cases near midnight and after DST changes."
+}

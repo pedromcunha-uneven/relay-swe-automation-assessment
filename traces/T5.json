@@ -1,0 +1,507 @@
+{
+  "id": "T5",
+  "question": "Which sources gave the most notes about webhook retries?",
+  "asked_by": "@sam (Support)",
+  "asked_at": "2026-11-12T19:47:30Z",
+  "model": "compass-2026-09",
+  "steps": [
+    {
+      "tool": "sql_query",
+      "args": {
+        "sql": "SELECT source, COUNT(*) FROM notes WHERE lower(text) LIKE '%webhook retr%' GROUP BY source"
+      },
+      "raw_result": {
+        "error": "no such column: source"
+      },
+      "shown_to_model": "ERROR: no such column: source"
+    },
+    {
+      "tool": "sql_query",
+      "args": {
+        "sql": "SELECT sql FROM sqlite_master WHERE name = 'notes'"
+      },
+      "raw_result": {
+        "columns": [
+          "sql"
+        ],
+        "rows": [
+          [
+            "CREATE TABLE notes (\n  id TEXT PRIMARY KEY, text TEXT NOT NULL, source_id TEXT NOT NULL REFERENCES sources(id),\n  customer TEXT, created_at TEXT NOT NULL, content_hash TEXT NOT NULL, thread_id TEXT\n)"
+          ]
+        ],
+        "truncated": false
+      },
+      "shown_to_model": "sql\nCREATE TABLE notes (\n  id TEXT PRIMARY KEY, text TEXT NOT NULL, source_id TEXT NOT NULL REFERENCES sources(id),\n  customer TEXT, created_at TEXT NOT NULL, content_hash TEXT NOT NULL, thread_id TEXT\n)\n(1 rows)"
+    },
+    {
+      "tool": "sql_query",
+      "args": {
+        "sql": "SELECT source_id, COUNT(*) AS n FROM notes WHERE lower(text) LIKE '%webhook retr%' GROUP BY source_id ORDER BY n DESC"
+      },
+      "raw_result": {
+        "columns": [
+          "source_id",
+          "n"
+        ],
+        "rows": [
+          [
+            "src-01",
+            9
+          ],
+          [
+            "src-07",
+            6
+          ],
+          [
+            "src-03",
+            4
+          ],
+          [
+            "src-04",
+            2
+          ],
+          [
+            "src-02",
+            2
+          ]
+        ],
+        "truncated": false
+      },
+      "shown_to_model": "source_id | n\nsrc-01 | 9\nsrc-07 | 6\nsrc-03 | 4\nsrc-04 | 2\nsrc-02 | 2\n(5 rows)"
+    },
+    {
+      "tool": "sql_query",
+      "args": {
+        "sql": "SELECT id, name FROM sources"
+      },
+      "raw_result": {
+        "columns": [
+          "id",
+          "name"
+        ],
+        "rows": [
+          [
+            "src-01",
+            "Support tickets"
+          ],
+          [
+            "src-02",
+            "Sales calls"
+          ],
+          [
+            "src-03",
+            "Community forum"
+          ],
+          [
+            "src-04",
+            "Discord"
+          ],
+          [
+            "src-05",
+            "Competitor changelogs"
+          ],
+          [
+            "src-06",
+            "Customer success calls"
+          ],
+          [
+            "src-07",
+            "GitHub issues"
+          ],
+          [
+            "src-08",
+            "Compass capture"
+          ],
+          [
+            "src-09",
+            "NPS survey"
+          ],
+          [
+            "src-10",
+            "Internal Slack"
+          ]
+        ],
+        "truncated": false
+      },
+      "shown_to_model": "id | name\nsrc-01 | Support tickets\nsrc-02 | Sales calls\nsrc-03 | Community forum\nsrc-04 | Discord\nsrc-05 | Competitor changelogs\nsrc-06 | Customer success calls\nsrc-07 | GitHub issues\nsrc-08 | Compass capture\nsrc-09 | NPS survey\nsrc-10 | Internal Slack\n(10 rows)"
+    },
+    {
+      "tool": "semantic_search",
+      "args": {
+        "query": "webhook retries",
+        "k": 25
+      },
+      "raw_result": {
+        "error": "timeout after 30s"
+      },
+      "shown_to_model": "ERROR: timeout after 30s"
+    },
+    {
+      "tool": "keyword_search",
+      "args": {
+        "query": "webhook retry",
+        "limit": 25
+      },
+      "raw_result": {
+        "rows": [
+          {
+            "id": "NOTE-0158",
+            "created_at": "2026-10-21T14:00:00Z",
+            "customer": "Redwood Repairs",
+            "text": "Webhook retry order is not guaranteed. A cancel arrived before the create."
+          },
+          {
+            "id": "NOTE-0155",
+            "created_at": "2026-10-16T14:00:00Z",
+            "customer": null,
+            "text": "webhook retry delivered the same event 4 times today"
+          },
+          {
+            "id": "NOTE-0128",
+            "created_at": "2026-08-18T14:00:00Z",
+            "customer": "Tidewater Freight",
+            "text": "Prospect compared webhook retry policy with Tempo. Tempo retries for 24h."
+          },
+          {
+            "id": "NOTE-0125",
+            "created_at": "2026-08-11T14:00:00Z",
+            "customer": null,
+            "text": "Issue #377: configurable webhook retry backoff."
+          },
+          {
+            "id": "NOTE-0097",
+            "created_at": "2026-06-15T14:00:00Z",
+            "customer": "Kiln & Co",
+            "text": "Webhook retrying a 410 Gone response forever. Should stop on 4xx."
+          },
+          {
+            "id": "NOTE-0086",
+            "created_at": "2026-06-01T14:00:00Z",
+            "customer": null,
+            "text": "Issue #351: webhook retrying events for deleted endpoints."
+          },
+          {
+            "id": "NOTE-0069",
+            "created_at": "2026-05-07T14:00:00Z",
+            "customer": "Inkwell Studios",
+            "text": "Webhook retry intervals are too short. All 3 attempts happen within 1 minute."
+          },
+          {
+            "id": "NOTE-0053",
+            "created_at": "2026-04-15T14:00:00Z",
+            "customer": null,
+            "text": "Issue #333: expose webhook retry count in the event payload."
+          },
+          {
+            "id": "NOTE-0046",
+            "created_at": "2026-04-02T14:00:00Z",
+            "customer": null,
+            "text": "Webhook retry storms after our outage took down the endpoint again."
+          },
+          {
+            "id": "NOTE-0015",
+            "created_at": "2026-01-14T14:00:00Z",
+            "customer": "Orbit Clinics",
+            "text": "No way to see which events are in webhook retry state."
+          },
+          {
+            "id": "NOTE-0012",
+            "created_at": "2026-01-06T14:00:00Z",
+            "customer": null,
+            "text": "Issue #288: document the webhook retry schedule."
+          }
+        ]
+      },
+      "shown_to_model": "11 results.\nNOTE-0158 (2026-10-21, Redwood Repairs): Webhook retry order is not guaranteed. A cancel arrived before the create.\nNOTE-0155 (2026-10-16): webhook retry delivered the same event 4 times today\nNOTE-0128 (2026-08-18, Tidewater Freight): Prospect compared webhook retry policy with Tempo. Tempo retries for 24h.\nNOTE-0125 (2026-08-11): Issue #377: configurable webhook retry backoff.\nNOTE-0097 (2026-06-15, Kiln & Co): Webhook retrying a 410 Gone response forever. Should stop on 4xx.\nNOTE-0086 (2026-06-01): Issue #351: webhook retrying events for deleted endpoints.\nNOTE-0069 (2026-05-07, Inkwell Studios): Webhook retry intervals are too short. All 3 attempts happen within 1 minute.\nNOTE-0053 (2026-04-15): Issue #333: expose webhook retry count in the event payload.\nNOTE-0046 (2026-04-02): Webhook retry storms after our outage took down the endpoint again.\nNOTE-0015 (2026-01-14, Orbit Clinics): No way to see which events are in webhook retry state.\nNOTE-0012 (2026-01-06): Issue #288: document the webhook retry schedule."
+    },
+    {
+      "tool": "keyword_search",
+      "args": {
+        "query": "webhook retries",
+        "limit": 25
+      },
+      "raw_result": {
+        "rows": [
+          {
+            "id": "NOTE-0147",
+            "created_at": "2026-10-01T14:00:00Z",
+            "customer": null,
+            "text": "Issue #392: webhook retries should use exponential backoff with jitter."
+          },
+          {
+            "id": "NOTE-0142",
+            "created_at": "2026-09-20T14:00:00Z",
+            "customer": null,
+            "text": "Webhook retries arrive with a new event ID. Dedup by ID does not work."
+          },
+          {
+            "id": "NOTE-0136",
+            "created_at": "2026-09-08T14:00:00Z",
+            "customer": "Pinecrest Clinics",
+            "text": "Want an email alert when webhook retries are exhausted."
+          },
+          {
+            "id": "NOTE-0119",
+            "created_at": "2026-07-28T14:00:00Z",
+            "customer": "Mosaic Coworking",
+            "text": "Webhook retries have no signature timestamp, so their replay protection rejects them."
+          },
+          {
+            "id": "NOTE-0111",
+            "created_at": "2026-07-07T14:00:00Z",
+            "customer": null,
+            "text": "Workaround for missing webhook retries: poll /events every 5 minutes."
+          },
+          {
+            "id": "NOTE-0079",
+            "created_at": "2026-05-21T14:00:00Z",
+            "customer": "Quarry Legal",
+            "text": "Legal team needs proof of delivery. Asked whether webhook retries are logged."
+          },
+          {
+            "id": "NOTE-0040",
+            "created_at": "2026-03-18T14:00:00Z",
+            "customer": "Harborview Dental",
+            "text": "Asked for a manual replay button after webhook retries gave up."
+          },
+          {
+            "id": "NOTE-0036",
+            "created_at": "2026-03-09T14:00:00Z",
+            "customer": null,
+            "text": "webhook retries seem to stop if the first attempt times out, is that right?"
+          },
+          {
+            "id": "NOTE-0031",
+            "created_at": "2026-02-25T14:00:00Z",
+            "customer": null,
+            "text": "Issue #310: webhook retries ignore Retry-After from the receiver."
+          },
+          {
+            "id": "NOTE-0026",
+            "created_at": "2026-02-11T14:00:00Z",
+            "customer": "Lumen Fitness",
+            "text": "Duplicate bookings created because webhook retries resend events that already succeeded."
+          },
+          {
+            "id": "NOTE-0019",
+            "created_at": "2026-01-25T14:00:00Z",
+            "customer": null,
+            "text": "How long do webhook retries keep going? Docs are silent."
+          },
+          {
+            "id": "NOTE-0008",
+            "created_at": "2025-12-03T14:00:00Z",
+            "customer": "Northwind Labs",
+            "text": "Webhook retries stop after 3 attempts. Their endpoint was down for 10 minutes and they lost events."
+          }
+        ]
+      },
+      "shown_to_model": "12 results.\nNOTE-0147 (2026-10-01): Issue #392: webhook retries should use exponential backoff with jitter.\nNOTE-0142 (2026-09-20): Webhook retries arrive with a new event ID. Dedup by ID does not work.\nNOTE-0136 (2026-09-08, Pinecrest Clinics): Want an email alert when webhook retries are exhausted.\nNOTE-0119 (2026-07-28, Mosaic Coworking): Webhook retries have no signature timestamp, so their replay protection rejects them.\nNOTE-0111 (2026-07-07): Workaround for missing webhook retries: poll /events every 5 minutes.\nNOTE-0079 (2026-05-21, Quarry Legal): Legal team needs proof of delivery. Asked whether webhook retries are logged.\nNOTE-0040 (2026-03-18, Harborview Dental): Asked for a manual replay button after webhook retries gave up.\nNOTE-0036 (2026-03-09): webhook retries seem to stop if the first attempt times out, is that right?\nNOTE-0031 (2026-02-25): Issue #310: webhook retries ignore Retry-After from the receiver.\nNOTE-0026 (2026-02-11, Lumen Fitness): Duplicate bookings created because webhook retries resend events that already succeeded.\nNOTE-0019 (2026-01-25): How long do webhook retries keep going? Docs are silent.\nNOTE-0008 (2025-12-03, Northwind Labs): Webhook retries stop after 3 attempts. Their endpoint was down for 10 minutes and they lost events."
+    },
+    {
+      "tool": "sql_query",
+      "args": {
+        "sql": "SELECT COUNT(*) FROM notes WHERE lower(text) LIKE '%webhook retr%'"
+      },
+      "raw_result": {
+        "columns": [
+          "COUNT(*)"
+        ],
+        "rows": [
+          [
+            23
+          ]
+        ],
+        "truncated": false
+      },
+      "shown_to_model": "COUNT(*)\n23\n(1 rows)"
+    },
+    {
+      "tool": "sql_query",
+      "args": {
+        "sql": "SELECT id, source_id, created_at FROM notes WHERE lower(text) LIKE '%webhook retr%' ORDER BY created_at"
+      },
+      "raw_result": {
+        "columns": [
+          "id",
+          "source_id",
+          "created_at"
+        ],
+        "rows": [
+          [
+            "NOTE-0008",
+            "src-01",
+            "2025-12-03T14:00:00Z"
+          ],
+          [
+            "NOTE-0012",
+            "src-07",
+            "2026-01-06T14:00:00Z"
+          ],
+          [
+            "NOTE-0015",
+            "src-01",
+            "2026-01-14T14:00:00Z"
+          ],
+          [
+            "NOTE-0019",
+            "src-03",
+            "2026-01-25T14:00:00Z"
+          ],
+          [
+            "NOTE-0026",
+            "src-01",
+            "2026-02-11T14:00:00Z"
+          ],
+          [
+            "NOTE-0031",
+            "src-07",
+            "2026-02-25T14:00:00Z"
+          ],
+          [
+            "NOTE-0036",
+            "src-04",
+            "2026-03-09T14:00:00Z"
+          ],
+          [
+            "NOTE-0040",
+            "src-01",
+            "2026-03-18T14:00:00Z"
+          ],
+          [
+            "NOTE-0046",
+            "src-03",
+            "2026-04-02T14:00:00Z"
+          ],
+          [
+            "NOTE-0053",
+            "src-07",
+            "2026-04-15T14:00:00Z"
+          ],
+          [
+            "NOTE-0069",
+            "src-01",
+            "2026-05-07T14:00:00Z"
+          ],
+          [
+            "NOTE-0079",
+            "src-02",
+            "2026-05-21T14:00:00Z"
+          ],
+          [
+            "NOTE-0086",
+            "src-07",
+            "2026-06-01T14:00:00Z"
+          ],
+          [
+            "NOTE-0097",
+            "src-01",
+            "2026-06-15T14:00:00Z"
+          ],
+          [
+            "NOTE-0111",
+            "src-03",
+            "2026-07-07T14:00:00Z"
+          ],
+          [
+            "NOTE-0119",
+            "src-01",
+            "2026-07-28T14:00:00Z"
+          ],
+          [
+            "NOTE-0125",
+            "src-07",
+            "2026-08-11T14:00:00Z"
+          ],
+          [
+            "NOTE-0128",
+            "src-02",
+            "2026-08-18T14:00:00Z"
+          ],
+          [
+            "NOTE-0136",
+            "src-01",
+            "2026-09-08T14:00:00Z"
+          ],
+          [
+            "NOTE-0142",
+            "src-03",
+            "2026-09-20T14:00:00Z"
+          ],
+          [
+            "NOTE-0147",
+            "src-07",
+            "2026-10-01T14:00:00Z"
+          ],
+          [
+            "NOTE-0155",
+            "src-04",
+            "2026-10-16T14:00:00Z"
+          ],
+          [
+            "NOTE-0158",
+            "src-01",
+            "2026-10-21T14:00:00Z"
+          ]
+        ],
+        "truncated": false
+      },
+      "shown_to_model": "id | source_id | created_at\nNOTE-0008 | src-01 | 2025-12-03T14:00:00Z\nNOTE-0012 | src-07 | 2026-01-06T14:00:00Z\nNOTE-0015 | src-01 | 2026-01-14T14:00:00Z\nNOTE-0019 | src-03 | 2026-01-25T14:00:00Z\nNOTE-0026 | src-01 | 2026-02-11T14:00:00Z\nNOTE-0031 | src-07 | 2026-02-25T14:00:00Z\nNOTE-0036 | src-04 | 2026-03-09T14:00:00Z\nNOTE-0040 | src-01 | 2026-03-18T14:00:00Z\nNOTE-0046 | src-03 | 2026-04-02T14:00:00Z\nNOTE-0053 | src-07 | 2026-04-15T14:00:00Z\nNOTE-0069 | src-01 | 2026-05-07T14:00:00Z\nNOTE-0079 | src-02 | 2026-05-21T14:00:00Z\nNOTE-0086 | src-07 | 2026-06-01T14:00:00Z\nNOTE-0097 | src-01 | 2026-06-15T14:00:00Z\nNOTE-0111 | src-03 | 2026-07-07T14:00:00Z\nNOTE-0119 | src-01 | 2026-07-28T14:00:00Z\nNOTE-0125 | src-07 | 2026-08-11T14:00:00Z\nNOTE-0128 | src-02 | 2026-08-18T14:00:00Z\nNOTE-0136 | src-01 | 2026-09-08T14:00:00Z\nNOTE-0142 | src-03 | 2026-09-20T14:00:00Z\nNOTE-0147 | src-07 | 2026-10-01T14:00:00Z\nNOTE-0155 | src-04 | 2026-10-16T14:00:00Z\nNOTE-0158 | src-01 | 2026-10-21T14:00:00Z\n(23 rows)"
+    },
+    {
+      "tool": "sql_query",
+      "args": {
+        "sql": "SELECT COUNT(*) FROM notes WHERE lower(text) LIKE '%redeliver%' AND NOT (lower(text) LIKE '%webhook retr%')"
+      },
+      "raw_result": {
+        "columns": [
+          "COUNT(*)"
+        ],
+        "rows": [
+          [
+            0
+          ]
+        ],
+        "truncated": false
+      },
+      "shown_to_model": "COUNT(*)\n0\n(1 rows)"
+    },
+    {
+      "tool": "sql_query",
+      "args": {
+        "sql": "SELECT s.name, COUNT(*) AS n FROM notes n JOIN sources s ON s.id = n.source_id WHERE lower(n.text) LIKE '%webhook retr%' GROUP BY s.name ORDER BY n DESC, s.name"
+      },
+      "raw_result": {
+        "columns": [
+          "name",
+          "n"
+        ],
+        "rows": [
+          [
+            "Support tickets",
+            9
+          ],
+          [
+            "GitHub issues",
+            6
+          ],
+          [
+            "Community forum",
+            4
+          ],
+          [
+            "Discord",
+            2
+          ],
+          [
+            "Sales calls",
+            2
+          ]
+        ],
+        "truncated": false
+      },
+      "shown_to_model": "name | n\nSupport tickets | 9\nGitHub issues | 6\nCommunity forum | 4\nDiscord | 2\nSales calls | 2\n(5 rows)"
+    }
+  ],
+  "final_answer": "Support tickets gave the most notes about webhook retries: 9 of 23. Then GitHub issues (6) and the community forum (4). Discord and sales calls gave 2 each. My first query used a wrong column and semantic search timed out, so I counted with SQL over the note text."
+}

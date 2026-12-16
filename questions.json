@@ -1,0 +1,27 @@
+[
+  {
+    "id": "Q1",
+    "trace": "T1",
+    "question": "What is our position on charging for sandbox use?"
+  },
+  {
+    "id": "Q2",
+    "trace": "T2",
+    "question": "How many different customers mentioned rate limits in Q2, and in how many sources?"
+  },
+  {
+    "id": "Q3",
+    "trace": "T3",
+    "question": "List the notes that report time zone bugs."
+  },
+  {
+    "id": "Q4",
+    "trace": "T4",
+    "question": "Can you fix the alias problem?"
+  },
+  {
+    "id": "Q5",
+    "trace": "T5",
+    "question": "Which sources gave the most notes about webhook retries?"
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "id": "T2",
+  "question": "How many different customers mentioned rate limits in Q2, and in how many sources?",
+  "asked_by": "@priya (DevEx lead)",
+  "asked_at": "2026-11-10T13:40:02Z",
+  "model": "compass-2026-09",
+  "steps": [
+    {
+      "tool": "semantic_search",
+      "args": {
+        "query": "customers mentioning rate limits in Q2",
+        "k": 10
+      },
+      "raw_result": {
+        "rows": [
+          {
+            "id": "NOTE-0044",
+            "score": 0.83,
+            "created_at": "2026-04-01T08:05:00Z",
+            "customer": "Northwind Labs",
+            "source": "Support tickets",
+            "text": "Nightly sync hits the rate limit around 01:00 and the job dies halfway. They retry by hand each morning."
+          },
+          {
+            "id": "NOTE-0048",
+            "score": 0.82,
+            "created_at": "2026-04-07T19:10:00Z",
+            "customer": "Orbit Clinics",
+            "source": "Discord",
+            "text": "getting 429s on bulk availability lookups, the rate limit headers say 0 remaining but we only sent 40 req"
+          },
+          {
+            "id": "NOTE-0050",
+            "score": 0.81,
+            "created_at": "2026-04-09T10:00:00Z",
+            "customer": "Lumen Fitness",
+            "source": "Support tickets",
+            "text": "Rate limit is per key, not per location. Their 30 gyms share one key and starve each other."
+          },
+          {
+            "id": "NOTE-0052",
+            "score": 0.8,
+            "created_at": "2026-04-14T15:45:00Z",
+            "customer": "Quarry Legal",
+            "source": "Sales calls",
+            "text": "Legal ops team asked what the rate limit is on the bookings endpoint. Wants it in the contract."
+          },
+          {
+            "id": "NOTE-0059",
+            "score": 0.8,
+            "created_at": "2026-04-24T16:00:00Z",
+            "customer": "Fernway Salons",
+            "source": "Support tickets",
+            "text": "Hit the rate limit during a marketing email blast. 20 minutes of failed bookings."
+          },
+          {
+            "id": "NOTE-0065",
+            "score": 0.79,
+            "created_at": "2026-05-02T08:50:00Z",
+            "customer": "Harborview Dental",
+            "source": "Discord",
+            "text": "rate limit errors come back as 500 sometimes instead of 429??"
+          },
+          {
+            "id": "NOTE-0067",
+            "score": 0.78,
+            "created_at": "2026-05-05T14:25:00Z",
+            "customer": "Inkwell Studios",
+            "source": "Sales calls",
+            "text": "Would pay more for a higher rate limit on read endpoints only."
+          },
+          {
+            "id": "NOTE-0076",
+            "score": 0.78,
+            "created_at": "2026-05-18T09:35:00Z",
+            "customer": "Mosaic Coworking",
+            "source": "Support tickets",
+            "text": "Rate limit hit when 200 members open the app at 09:00 Monday. Need burst capacity."
+          },
+          {
+            "id": "NOTE-0083",
+            "score": 0.77,
+            "created_at": "2026-05-27T13:20:00Z",
+            "customer": "Pinecrest Clinics",
+            "source": "Discord",
+            "text": "we batch 500 slot checks into one call and still get rate limited. is batch counted per item?"
+          },
+          {
+            "id": "NOTE-0094",
+            "score": 0.76,
+            "created_at": "2026-06-11T14:55:00Z",
+            "customer": "Umber Events",
+            "source": "Support tickets",
+            "text": "Ticket sales day: rate limit hit within 4 minutes. Lost bookings, angry client."
+          }
+        ]
+      },
+      "shown_to_model": "10 results.\nNOTE-0044 (2026-04-01, Northwind Labs, Support tickets, score 0.83): Nightly sync hits the rate limit around 01:00 and the job dies halfway. They retry by hand each morning.\nNOTE-0048 (2026-04-07, Orbit Clinics, Discord, score 0.82): getting 429s on bulk availability lookups, the rate limit headers say 0 remaining but we only sent 40 req\nNOTE-0050 (2026-04-09, Lumen Fitness, Support tickets, score 0.81): Rate limit is per key, not per location. Their 30 gyms share one key and starve each other.\nNOTE-0052 (2026-04-14, Quarry Legal, Sales calls, score 0.80): Legal ops team asked what the rate limit is on the bookings endpoint. Wants it in the contract.\nNOTE-0059 (2026-04-24, Fernway Salons, Support tickets, score 0.80): Hit the rate limit during a marketing email blast. 20 minutes of failed bookings.\nNOTE-0065 (2026-05-02, Harborview Dental, Discord, score 0.79): rate limit errors come back as 500 sometimes instead of 429??\nNOTE-0067 (2026-05-05, Inkwell Studios, Sales calls, score 0.78): Would pay more for a higher rate limit on read endpoints only.\nNOTE-0076 (2026-05-18, Mosaic Coworking, Support tickets, score 0.78): Rate limit hit when 200 members open the app at 09:00 Monday. Need burst capacity.\nNOTE-0083 (2026-05-27, Pinecrest Clinics, Discord, score 0.77): we batch 500 slot checks into one call and still get rate limited. is batch counted per item?\nNOTE-0094 (2026-06-11, Umber Events, Support tickets, score 0.76): Ticket sales day: rate limit hit within 4 minutes. Lost bookings, angry client."
+    }
+  ],
+  "final_answer": "10 different customers mentioned rate limits in Q2 2026: Northwind Labs, Orbit Clinics, Lumen Fitness, Quarry Legal, Fernway Salons, Harborview Dental, Inkwell Studios, Mosaic Coworking, Pinecrest Clinics, Umber Events. The mentions came from 3 sources: Discord, Sales calls, Support tickets."
+}
